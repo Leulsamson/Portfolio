@@ -123,6 +123,11 @@ export const Card = ({ title, tag, description, image, images, gif, video, githu
               playsInline
               preload="none"
               aria-hidden="true"
+              onCanPlay={(event) => {
+                event.currentTarget.play().catch((error) =>
+                  console.error('EtFruit video preview could not autoplay.', error)
+                );
+              }}
               onError={(event) =>
                 console.error('EtFruit video preview failed.', event.currentTarget.error)
               }
