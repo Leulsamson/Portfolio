@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -91,6 +91,14 @@ export const Card = ({ title, tag, description, image, images, gif, video, githu
     }
   };
 
+  useEffect(() => {
+    if (!isGifPreviewActive || !isGifPreviewFailed || !videoRef.current) return;
+
+    videoRef.current.play().catch((error) =>
+      console.error('EtFruit video preview could not autoplay.', error)
+    );
+  }, [isGifPreviewActive, isGifPreviewFailed]);
+
   return (
     <div className={`card card-work ${isProject ? 'project-card' : 'skill-card'}`}>
       {images ? (
@@ -123,11 +131,6 @@ export const Card = ({ title, tag, description, image, images, gif, video, githu
               playsInline
               preload="none"
               aria-hidden="true"
-              onCanPlay={(event) => {
-                event.currentTarget.play().catch((error) =>
-                  console.error('EtFruit video preview could not autoplay.', error)
-                );
-              }}
               onError={(event) =>
                 console.error('EtFruit video preview failed.', event.currentTarget.error)
               }
