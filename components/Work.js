@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -60,6 +60,7 @@ export const Projects = ({ title, cards }) => {
               description={value.description}
               images={value.images}
               image={value.image}
+              video={value.video}
               github={value.github}
               demo={value.demo}
             />
@@ -70,8 +71,33 @@ export const Projects = ({ title, cards }) => {
   );
 };
 
-export const Card = ({ title, tag, description, image, images, github, demo, icon }) => {
+export const Card = ({ title, tag, description, image, images, video, github, demo, icon }) => {
   const isProject = Boolean(github || demo);
+  const videoRef = useRef(null);
+
+  const playPreview = () => {
+    if (
+      !videoRef.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const playPromise = videoRef.current.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Could not play project preview video.', error);
+        }
+      });
+    }
+  };
+
+  const stopPreview = () => {
+    if (!videoRef.current) return;
+    videoRef.current.pause();
+    videoRef.current.currentTime = 0;
+  };
 
   return (
     <div className={`card card-work ${isProject ? 'project-card' : 'skill-card'}`}>
@@ -86,6 +112,24 @@ export const Card = ({ title, tag, description, image, images, github, demo, ico
               loading="lazy"
             />
           ))}
+        </div>
+      ) : video ? (
+        <div
+          className="project-image-wrap mb-3"
+          onMouseEnter={playPreview}
+          onMouseLeave={stopPreview}
+        >
+          <video
+            ref={videoRef}
+            className="card-project-image"
+            src={video}
+            poster={image}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+          />
         </div>
       ) : (
         image && (
