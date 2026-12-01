@@ -29,15 +29,6 @@ const nextConfig = {
   reactStrictMode: true,
   basePath: basePath,
   assetPrefix: basePath,
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        destination: 'https://leul-samsons-portfolio.vercel.app/',
-        permanent: true,
-      },
-    ]
-  },
 }
 
 module.exports = nextConfig
