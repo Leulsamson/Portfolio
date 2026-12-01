@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
@@ -61,6 +61,7 @@ export const Projects = ({ title, cards }) => {
               images={value.images}
               image={value.image}
               gif={value.gif}
+              video={value.video}
               github={value.github}
               demo={value.demo}
             />
@@ -71,13 +72,23 @@ export const Projects = ({ title, cards }) => {
   );
 };
 
-export const Card = ({ title, tag, description, image, images, gif, github, demo, icon }) => {
+export const Card = ({ title, tag, description, image, images, gif, video, github, demo, icon }) => {
   const isProject = Boolean(github || demo);
   const [isGifPreviewActive, setIsGifPreviewActive] = useState(false);
+  const [isGifPreviewFailed, setIsGifPreviewFailed] = useState(false);
+  const videoRef = useRef(null);
 
   const startGifPreview = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setIsGifPreviewActive(true);
+  };
+
+  const stopPreview = () => {
+    setIsGifPreviewActive(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
   };
 
   return (
@@ -98,15 +109,36 @@ export const Card = ({ title, tag, description, image, images, gif, github, demo
         <div
           className="project-image-wrap mb-3"
           onMouseEnter={startGifPreview}
-          onMouseLeave={() => setIsGifPreviewActive(false)}
+          onMouseLeave={stopPreview}
         >
-          <img
-            className="card-project-image"
-            src={isGifPreviewActive ? gif : image}
-            alt={`${title} project preview`}
-            loading="lazy"
-            decoding="async"
-          />
+          {isGifPreviewActive && isGifPreviewFailed && video ? (
+            <video
+              ref={videoRef}
+              className="card-project-image"
+              src={video}
+              poster={image}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              onError={(event) =>
+                console.error('EtFruit video preview failed.', event.currentTarget.error)
+              }
+            />
+          ) : (
+            <img
+              className="card-project-image"
+              src={isGifPreviewActive ? gif : image}
+              alt={`${title} project preview`}
+              loading="lazy"
+              decoding="async"
+              onError={() => {
+                if (isGifPreviewActive) setIsGifPreviewFailed(true);
+              }}
+            />
+          )}
         </div>
       ) : (
         image && (

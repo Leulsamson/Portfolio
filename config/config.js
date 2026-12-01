@@ -61,6 +61,7 @@ export const about = {
   description: [
     'I create reliable digital tools that make complex work easier to manage.',
     'My experience includes hospital systems, database integration, and applied machine-learning research.',
+    'I currently work as a freelance software engineer and welcome new job opportunities, contracts, and collaborations.',
   ],
   timeline: [
     {
@@ -240,8 +241,9 @@ export const projects = {
       tag: 'Trade Management · Produce Operations',
       description:
         'A digital platform for produce procurement, inventory, quality control, warehousing, and sales operations.',
-      image: '/etfruit-preview.svg',
+      image: '/etfruit-preview-poster.jpg',
       gif: '/etfruit-preview.gif',
+      video: '/etfruit-preview.mp4',
       github: 'https://github.com/AG-Technology/erp-next-etfruit',
     },
     {
@@ -293,7 +295,7 @@ export const contact = {
   title: 'Get in touch',
   email: 'leuls4345@gmail.com',
   description:
-    'Available for software engineering roles, full-stack consulting, and technical collaboration.',
+    "Have a project or opportunity in mind? Let's talk.",
   buttons: [
     {
       title: 'leuls4345@gmail.com',
