@@ -21,10 +21,9 @@ export default function Home() {
   return (
     <Fragment>
       <Header seo={SEO} />
-      <Nav title={navigation.name} links={navigation.links} />
+      <Nav links={navigation.links} />
       <main>
         <Intro
-          role={intro.role}
           title={intro.title}
           description={intro.description}
           image={intro.image}

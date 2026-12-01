@@ -7,7 +7,7 @@
     Leul Samson's personal portfolio website, built to showcase my skills, projects, and experience.
     <br />
     <strong>Site URL / Demo » </strong>
-    <a href="https://leul-samsons-portfolio.vercel.app/">Leul Samson's Portfolio</a>
+    <a href="https://leul-samsons-portfolio.vercel.app">Leul Samson's Portfolio</a>
     <br />
     <br />
     <a href="">About Me</a>

@@ -3,13 +3,12 @@ import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faFileArrowDown } from '@fortawesome/free-solid-svg-icons';
 
-export const Intro = ({ role, title, description, image, highlights = [], buttons = [] }) => {
+export const Intro = ({ title, description, image, highlights = [], buttons = [] }) => {
   return (
     <section className="hero-section">
       <div className="container hero-content">
         <div className="row align-items-center g-5">
           <div className="col-lg-7">
-            <p className="hero-label mb-3">{role || 'Software Engineer'}</p>
             <h1 className="hero-title fw-bold mb-3">{title}</h1>
             <p className="hero-description mb-4">{description}</p>
             <div className="d-flex flex-wrap gap-3 mb-5">

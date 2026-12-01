@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 
-export const Nav = ({ title, links }) => {
+export const Nav = ({ links }) => {
   const [isNavCollapsed, setIsNavCollapsed] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
@@ -27,9 +27,8 @@ export const Nav = ({ title, links }) => {
     <nav className="navbar navbar-expand-md sticky-top">
       <div className="container">
         <Link href="/">
-          <a className="navbar-brand d-flex align-items-center gap-2">
+          <a className="navbar-brand d-flex align-items-center justify-content-center" aria-label="Home" title="Home">
             <span className="brand-dot" aria-hidden="true" />
-            <span>{title}</span>
           </a>
         </Link>
         <button

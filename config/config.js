@@ -21,7 +21,6 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 export const navigation = {
-  name: 'Leul Samson',
   links: [
     { title: 'About', link: '#about' },
     { title: 'Credentials', link: '#credentials' },
@@ -33,10 +32,9 @@ export const navigation = {
 };
 
 export const intro = {
-  role: 'Software Engineer · BSc (3.65 CGPA)',
   title: 'Leul Samson',
   description:
-    'Software Engineer building full-stack web applications, enterprise ERP deployments, and reliable digital tools for real-world operations.',
+    'I build dependable software for real-world operations, with a focus on clear workflows and maintainable systems.',
   image: '/profile-photo.jpg',
   highlights: [
     { label: 'Degree', value: 'BSc Software Engineering' },
@@ -59,11 +57,10 @@ export const intro = {
 };
 
 export const about = {
-  title: 'Profile & Background',
+  title: 'About',
   description: [
-    'I am Leul Samson, a Software Engineer graduated from Injibara University with a BSc in Software Engineering (CGPA 3.65) and an 86.25% score on the National Exit Examination.',
-    'During my internship at the Addis Ababa Innovation and Technology Development Bureau, I built and tested features for a Hospital Management System, integrated databases, and collaborated with the R&D team on machine-learning patient-survival experiments.',
-    'I now design and deliver full-stack web applications, containerized ERP systems, and cross-platform tools with a focus on clean architecture, reliability, and clear communication.',
+    'I create reliable digital tools that make complex work easier to manage.',
+    'My experience includes hospital systems, database integration, and applied machine-learning research.',
   ],
   timeline: [
     {
@@ -90,7 +87,7 @@ export const about = {
 export const credentials = {
   title: 'Credentials & Academic Records',
   subtitle:
-    'Verified university recommendation, training certificates, national exit examination result, and official educational transcripts.',
+    'Academic, examination, training, and recommendation records.',
   items: [
     {
       id: 'recommendation',
@@ -170,7 +167,7 @@ export const credentials = {
 };
 
 export const work = {
-  title: 'Skills & Capabilities',
+  title: 'Technical Skills',
   cards: [
     {
       title: 'Programming Languages',
@@ -239,12 +236,12 @@ export const projects = {
   title: 'Selected Projects',
   cards: [
     {
-      title: 'EtFruit ERPNext Platform',
-      tag: 'Enterprise ERP · Docker',
+      title: 'EtFruit Trade Management System',
+      tag: 'Trade Management · Produce Operations',
       description:
-        'Containerized Frappe and ERPNext deployment for EtFruit operations with Nginx, Gunicorn, MariaDB, Redis, and background workers.',
+        'A digital platform for produce procurement, inventory, quality control, warehousing, and sales operations.',
       image: '/etfruit-preview.svg',
-      video: '/etfruit-preview.mp4',
+      gif: '/etfruit-preview.gif',
       github: 'https://github.com/AG-Technology/erp-next-etfruit',
     },
     {
@@ -334,7 +331,7 @@ export const contact = {
 export const SEO = {
   title: "Leul Samson — Software Engineer",
   description:
-    'Software Engineer building full-stack web applications, ERPNext deployments, and practical digital tools.',
+    'Software engineer building dependable digital tools for real-world operations.',
   image: '/profile-photo.jpg',
 };
 
