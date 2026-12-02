@@ -72,7 +72,7 @@ export const navigation = {
 
 export const intro = {
   image: '/profile-photo.jpg',
-  altImage: '/profile-photo-alt.jpg',
+  altImage: '/profile-graduation.png',
   slides: [
     {
       eyebrow: 'Software Engineer · Addis Ababa, Ethiopia',
