@@ -28,7 +28,7 @@ export const Nav = ({ links }) => {
       <div className="container">
         <Link href="/">
           <a className="navbar-brand d-flex align-items-center justify-content-center" aria-label="Home" title="Home">
-            <span className="brand-dot" aria-hidden="true" />
+            <span className="brand-monogram" aria-hidden="true">LS</span>
           </a>
         </Link>
         <button
