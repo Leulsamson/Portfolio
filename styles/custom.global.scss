@@ -665,11 +665,47 @@ a {
 .hero-portrait-card {
   width: 100%;
   max-width: 320px;
+  padding: 0;
+  text-align: left;
   border-radius: 20px;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.28);
   background: rgba(13, 44, 116, 0.55);
   box-shadow: 0 20px 50px rgba(0, 4, 40, 0.35);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--etech-orange);
+    box-shadow: 0 26px 60px rgba(0, 4, 40, 0.5), 0 0 0 4px rgba(255, 154, 0, 0.25);
+    outline: none;
+
+    .hero-portrait-img {
+      transform: scale(1.06);
+    }
+
+    .hero-portrait-shine {
+      transform: translateX(140%) skewX(-18deg);
+    }
+  }
+
+  &.is-clicked {
+    transform: translateY(-6px) scale(1.04);
+    border-color: var(--etech-sky);
+    box-shadow: 0 28px 65px rgba(0, 4, 40, 0.55), 0 0 0 6px rgba(74, 144, 226, 0.35);
+
+    .hero-portrait-img {
+      transform: scale(1.08);
+      filter: contrast(1.05) saturate(1.08);
+    }
+  }
+}
+
+.hero-portrait-media {
+  position: relative;
+  overflow: hidden;
 }
 
 .hero-portrait-img {
@@ -678,6 +714,19 @@ a {
   object-fit: cover;
   object-position: center 15%;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.hero-portrait-shine {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-100%) skewX(-18deg);
+  transition: transform 0.65s ease;
+  pointer-events: none;
 }
 
 .hero-portrait-meta {

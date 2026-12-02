@@ -6,6 +6,7 @@ import { ParticleCanvas } from './ParticleCanvas';
 
 export const Intro = ({ slides = [], image, buttons = [] }) => {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [photoActive, setPhotoActive] = useState(false);
 
   useEffect(() => {
     if (slides.length <= 1) return undefined;
@@ -70,17 +71,30 @@ export const Intro = ({ slides = [], image, buttons = [] }) => {
           </div>
 
           <div className="col-lg-4 d-flex justify-content-center justify-content-lg-end">
-            <div className="hero-portrait-card">
-              <img
-                src={image}
-                alt="Portrait of Leul Samson"
-                className="hero-portrait-img"
-              />
+            <button
+              type="button"
+              className={`hero-portrait-card ${photoActive ? 'is-clicked' : ''}`}
+              onClick={() => setPhotoActive((prev) => !prev)}
+              aria-pressed={photoActive}
+              aria-label="Toggle profile spotlight"
+            >
+              <div className="hero-portrait-media">
+                <img
+                  src={image}
+                  alt="Portrait of Leul Samson"
+                  className="hero-portrait-img"
+                />
+                <span className="hero-portrait-shine" aria-hidden="true" />
+              </div>
               <div className="hero-portrait-meta">
                 <span className="portrait-name">Leul Samson</span>
-                <span className="portrait-stats">CGPA 3.65 · Exit Exam 86.25%</span>
+                <span className="portrait-stats">
+                  {photoActive
+                    ? 'Software Engineer · leuls4345@gmail.com'
+                    : 'CGPA 3.65 · Exit Exam 86.25%'}
+                </span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
