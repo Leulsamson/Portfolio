@@ -112,7 +112,7 @@ export const projects = {
       tag: 'Enterprise ERP · Docker',
       description:
         'Containerized Frappe and ERPNext deployment for EtFruit operations with Nginx, Gunicorn, MariaDB, Redis, and background workers.',
-      image: '/etfruit-preview.svg',
+      image: '/etfruit-preview.gif',
       github: 'https://github.com/AG-Technology/erp-next-etfruit',
     },
     {
