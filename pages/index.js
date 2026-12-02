@@ -80,6 +80,7 @@ export default function Home() {
         <Intro
           slides={intro.slides}
           image={intro.image}
+          altImage={intro.altImage}
           buttons={intro.buttons}
         />
         <div className="etech-arch-wrapper">

@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faFileArrowDown } from '@fortawesome/free-solid-svg-icons';
 import { ParticleCanvas } from './ParticleCanvas';
 
-export const Intro = ({ slides = [], image, buttons = [] }) => {
+export const Intro = ({ slides = [], image, altImage, buttons = [] }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [photoActive, setPhotoActive] = useState(false);
 
@@ -80,7 +80,7 @@ export const Intro = ({ slides = [], image, buttons = [] }) => {
             >
               <div className="hero-portrait-media">
                 <img
-                  src={image}
+                  src={photoActive && altImage ? altImage : image}
                   alt="Portrait of Leul Samson"
                   className="hero-portrait-img"
                 />

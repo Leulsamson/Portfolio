@@ -72,6 +72,7 @@ export const navigation = {
 
 export const intro = {
   image: '/profile-photo.jpg',
+  altImage: '/profile-photo-alt.jpg',
   slides: [
     {
       eyebrow: 'Software Engineer · Addis Ababa, Ethiopia',
@@ -112,7 +113,8 @@ export const projects = {
       tag: 'Enterprise ERP · Docker',
       description:
         'Containerized Frappe and ERPNext deployment for EtFruit operations with Nginx, Gunicorn, MariaDB, Redis, and background workers.',
-      image: '/etfruit-preview.gif',
+      image: '/etfruit-poster.jpg',
+      hoverGif: '/etfruit-preview.gif',
       github: 'https://github.com/AG-Technology/erp-next-etfruit',
     },
     {

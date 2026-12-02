@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -10,75 +10,37 @@ import {
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
 function ProjectCard({ project }) {
-  const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const playVideo = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
-    } else {
-      setIsPlaying(true);
-    }
-  };
-
-  const pauseVideo = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.pause();
-    setIsPlaying(false);
-  };
-
-  const toggleVideo = () => {
-    if (isPlaying) {
-      pauseVideo();
-    } else {
-      playVideo();
-    }
-  };
+  const [isHovered, setIsHovered] = useState(false);
+  const activeSrc =
+    project.hoverGif && isHovered ? project.hoverGif : project.image;
 
   return (
     <article
       className="etech-project-card"
-      onMouseEnter={project.video ? playVideo : undefined}
-      onMouseLeave={project.video ? pauseVideo : undefined}
-      onFocus={project.video ? playVideo : undefined}
-      onBlur={project.video ? pauseVideo : undefined}
+      onMouseEnter={project.hoverGif ? () => setIsHovered(true) : undefined}
+      onMouseLeave={project.hoverGif ? () => setIsHovered(false) : undefined}
+      onFocus={project.hoverGif ? () => setIsHovered(true) : undefined}
+      onBlur={project.hoverGif ? () => setIsHovered(false) : undefined}
     >
       <div
         className="etech-card-media"
-        onClick={project.video ? toggleVideo : undefined}
+        onClick={
+          project.hoverGif ? () => setIsHovered((prev) => !prev) : undefined
+        }
       >
-        {project.video ? (
-          <>
-            <video
-              ref={videoRef}
-              src={project.video}
-              poster={project.image}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="etech-card-video"
-            />
-            <span
-              className={`video-hover-badge ${isPlaying ? 'is-hidden' : ''}`}
-              aria-hidden="true"
-            >
-              <FontAwesomeIcon icon={faPlay} />
-              <span>Hover to play</span>
-            </span>
-          </>
-        ) : (
-          <img
-            src={project.image}
-            alt={`${project.title} preview`}
-            loading="lazy"
-          />
+        <img
+          src={activeSrc}
+          alt={`${project.title} preview`}
+          loading="lazy"
+        />
+        {project.hoverGif && (
+          <span
+            className={`video-hover-badge ${isHovered ? 'is-hidden' : ''}`}
+            aria-hidden="true"
+          >
+            <FontAwesomeIcon icon={faPlay} />
+            <span>Hover to play</span>
+          </span>
         )}
       </div>
       <div className="etech-card-body">
