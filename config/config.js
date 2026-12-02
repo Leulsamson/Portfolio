@@ -217,6 +217,7 @@ export const endorsements = {
 
 export const techStack = [
   { name: 'Python', icon: 'python/python-original.svg' },
+  { name: 'Java', icon: 'java/java-original.svg' },
   { name: 'JavaScript', icon: 'javascript/javascript-original.svg' },
   { name: 'TypeScript', icon: 'typescript/typescript-original.svg' },
   { name: 'React', icon: 'react/react-original-wordmark.svg' },

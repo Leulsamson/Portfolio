@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowRight,
@@ -10,34 +10,40 @@ import {
 
 export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [modalItem, setModalItem] = useState(null);
+  const [openItem, setOpenItem] = useState(null);
+  const viewerRef = useRef(null);
 
   useEffect(() => {
-    if (!modalItem) return undefined;
+    if (!openItem) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
-        setModalItem(null);
+        setOpenItem(null);
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [modalItem]);
+  }, [openItem]);
 
   useEffect(() => {
-    if (items.length <= 1 || modalItem) return undefined;
+    if (items.length <= 1 || openItem) return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % items.length);
     }, 7000);
     return () => window.clearInterval(timer);
-  }, [items.length, modalItem]);
+  }, [items.length, openItem]);
+
+  const handleOpenItem = (item) => {
+    setOpenItem(item);
+    window.setTimeout(() => {
+      if (viewerRef.current) {
+        viewerRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 60);
+  };
 
   const current = items[activeSlide] || items[0];
   if (!current) return null;
@@ -52,7 +58,7 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
           <button
             type="button"
             className="etech-pill-cta"
-            onClick={() => setModalItem(current)}
+            onClick={() => handleOpenItem(current)}
           >
             <span>{ctaLabel || 'View All Records'}</span>
             <span className="cta-circle" aria-hidden="true">
@@ -77,7 +83,7 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
             <button
               type="button"
               className="etech-hero-cta"
-              onClick={() => setModalItem(current)}
+              onClick={() => handleOpenItem(current)}
             >
               <FontAwesomeIcon icon={faEye} aria-hidden="true" />
               <span>{current.actionLabel}</span>
@@ -101,7 +107,7 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
                 className={`showcase-tab-btn ${idx === activeSlide ? 'is-active' : ''}`}
                 onClick={() => {
                   setActiveSlide(idx);
-                  setModalItem(item);
+                  handleOpenItem(item);
                 }}
               >
                 <div className="showcase-tab-thumb">
@@ -115,39 +121,28 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
             ))}
           </div>
         </div>
-      </div>
 
-      {modalItem && (
-        <div
-          className="etech-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="doc-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setModalItem(null);
-            }
-          }}
-        >
+        {openItem && (
           <div
-            className={`doc-modal-dialog ${
-              modalItem.files && modalItem.files.length > 1 ? 'doc-modal-wide' : ''
-            }`}
+            ref={viewerRef}
+            className="doc-inline-viewer mt-4"
+            role="region"
+            aria-labelledby="doc-viewer-title"
           >
             <div className="doc-modal-header">
               <div>
                 <span className="credential-badge mb-2 d-inline-block">
-                  {modalItem.category}
+                  {openItem.category}
                 </span>
-                <h3 id="doc-modal-title" className="doc-modal-title mb-1">
-                  {modalItem.title}
+                <h3 id="doc-viewer-title" className="doc-modal-title mb-1">
+                  {openItem.title}
                 </h3>
-                <p className="doc-modal-meta mb-0">{modalItem.meta}</p>
+                <p className="doc-modal-meta mb-0">{openItem.meta}</p>
               </div>
               <button
                 type="button"
                 className="doc-modal-close"
-                onClick={() => setModalItem(null)}
+                onClick={() => setOpenItem(null)}
                 aria-label="Close document preview"
               >
                 <FontAwesomeIcon icon={faXmark} />
@@ -155,15 +150,15 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
             </div>
 
             <div className="doc-modal-body">
-              {modalItem.type === 'images' && modalItem.files && (
+              {openItem.type === 'images' && openItem.files && (
                 <div
                   className={`doc-images-grid ${
-                    modalItem.files.length > 1
+                    openItem.files.length > 1
                       ? 'doc-images-two'
                       : 'doc-images-single'
                   }`}
                 >
-                  {modalItem.files.map((file) => (
+                  {openItem.files.map((file) => (
                     <figure className="doc-figure mb-0" key={file.src}>
                       <img
                         src={file.src}
@@ -176,11 +171,11 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
                 </div>
               )}
 
-              {modalItem.type === 'pdf' && (
+              {openItem.type === 'pdf' && (
                 <div className="doc-pdf-container">
-                  {modalItem.summary && (
+                  {openItem.summary && (
                     <div className="doc-summary-grid mb-3">
-                      {modalItem.summary.map((row) => (
+                      {openItem.summary.map((row) => (
                         <div className="doc-summary-item" key={row.label}>
                           <span className="doc-summary-label">{row.label}</span>
                           <span className="doc-summary-value">{row.value}</span>
@@ -190,14 +185,14 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
                   )}
                   <div className="doc-pdf-frame-wrap">
                     <iframe
-                      src={`${modalItem.pdfSrc}#view=FitH`}
-                      title={modalItem.title}
+                      src={`${openItem.pdfSrc}#view=FitH`}
+                      title={openItem.title}
                       className="doc-pdf-frame"
                     />
                   </div>
                   <div className="d-flex flex-wrap gap-2 mt-3">
                     <a
-                      href={modalItem.pdfSrc}
+                      href={openItem.pdfSrc}
                       target="_blank"
                       rel="noreferrer"
                       className="etech-pill-cta"
@@ -206,7 +201,7 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
                       <span>Open Full PDF</span>
                     </a>
                     <a
-                      href={modalItem.pdfSrc}
+                      href={openItem.pdfSrc}
                       download
                       className="etech-outline-orange-btn"
                     >
@@ -218,8 +213,8 @@ export const CredentialsShowcase = ({ title, ctaLabel, items = [] }) => {
               )}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 };
