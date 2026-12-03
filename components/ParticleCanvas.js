@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
+const STORAGE_KEY = 'etech-constellation-spawned';
+
 export const ParticleCanvas = () => {
   const canvasRef = useRef(null);
 
@@ -19,13 +21,33 @@ export const ParticleCanvas = () => {
     let height = 0;
     let dpr = 1;
     let particles = [];
+    let spawnedParticles = [];
+    let initialized = false;
     let animationFrameId = null;
     let holdSpawnTimer = null;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const linkDistance = 135;
     const repulsionRadius = 130;
-    const maxParticles = 140;
+
+    const loadSpawned = () => {
+      try {
+        const raw = window.sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveSpawned = () => {
+      try {
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(spawnedParticles));
+      } catch {
+        // Ignore storage quota errors
+      }
+    };
 
     const createParticles = (w, h) => {
       const count = Math.max(18, Math.min(46, Math.round((w * h) / 22000)));
@@ -47,17 +69,17 @@ export const ParticleCanvas = () => {
       for (let i = 0; i < count; i += 1) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 0.25 + Math.random() * 0.55;
-        particles.push({
+        const dot = {
           x: x + (Math.random() - 0.5) * 14,
           y: y + (Math.random() - 0.5) * 14,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           r: 1.4 + Math.random() * 2.0,
-        });
+        };
+        particles.push(dot);
+        spawnedParticles.push(dot);
       }
-      if (particles.length > maxParticles) {
-        particles = particles.slice(particles.length - maxParticles);
-      }
+      saveSpawned();
     };
 
     const resize = () => {
@@ -68,7 +90,17 @@ export const ParticleCanvas = () => {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = createParticles(width, height);
+
+      if (!initialized) {
+        spawnedParticles = loadSpawned();
+        particles = [...createParticles(width, height), ...spawnedParticles];
+        initialized = true;
+      }
+
+      for (let i = 0; i < particles.length; i += 1) {
+        particles[i].x = Math.max(0, Math.min(width, particles[i].x));
+        particles[i].y = Math.max(0, Math.min(height, particles[i].y));
+      }
     };
 
     const drawFrame = (animate) => {
