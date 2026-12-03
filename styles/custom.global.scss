@@ -549,6 +549,18 @@ a {
 
 .hero-slide-content {
   animation: heroSlideFade 400ms cubic-bezier(0.19, 0.6, 0.58, 1) both;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (max-width: 1024px) {
+    min-height: 250px;
+  }
+
+  @media (max-width: 767px) {
+    min-height: 220px;
+  }
 }
 
 .hero-eyebrow {
