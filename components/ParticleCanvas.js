@@ -20,10 +20,12 @@ export const ParticleCanvas = () => {
     let dpr = 1;
     let particles = [];
     let animationFrameId = null;
+    let holdSpawnTimer = null;
     const pointer = { x: -9999, y: -9999, active: false };
 
     const linkDistance = 135;
     const repulsionRadius = 130;
+    const maxParticles = 140;
 
     const createParticles = (w, h) => {
       const count = Math.max(18, Math.min(46, Math.round((w * h) / 22000)));
@@ -38,6 +40,24 @@ export const ParticleCanvas = () => {
         });
       }
       return next;
+    };
+
+    const spawnBurst = (x, y, count = 5) => {
+      if (x < 0 || y < 0 || x > width || y > height) return;
+      for (let i = 0; i < count; i += 1) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.25 + Math.random() * 0.55;
+        particles.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 14,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.4 + Math.random() * 2.0,
+        });
+      }
+      if (particles.length > maxParticles) {
+        particles = particles.slice(particles.length - maxParticles);
+      }
     };
 
     const resize = () => {
@@ -123,10 +143,10 @@ export const ParticleCanvas = () => {
     });
     resizeObserver.observe(canvas);
 
-    const handleMouseMove = (event) => {
+    const updatePointer = (clientX, clientY) => {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
+      pointer.x = clientX - rect.left;
+      pointer.y = clientY - rect.top;
       pointer.active =
         pointer.x >= 0 &&
         pointer.y >= 0 &&
@@ -134,14 +154,41 @@ export const ParticleCanvas = () => {
         pointer.y <= rect.height;
     };
 
-    const handleMouseLeave = () => {
+    const stopHoldSpawn = () => {
+      if (holdSpawnTimer) {
+        window.clearInterval(holdSpawnTimer);
+        holdSpawnTimer = null;
+      }
+    };
+
+    const handlePointerMove = (event) => {
+      updatePointer(event.clientX, event.clientY);
+    };
+
+    const handlePointerDown = (event) => {
+      if (prefersReducedMotion) return;
+      updatePointer(event.clientX, event.clientY);
+      spawnBurst(pointer.x, pointer.y, 6);
+      stopHoldSpawn();
+      holdSpawnTimer = window.setInterval(() => {
+        if (pointer.active) {
+          spawnBurst(pointer.x, pointer.y, 4);
+        }
+      }, 140);
+    };
+
+    const handlePointerLeave = () => {
       pointer.active = false;
+      stopHoldSpawn();
     };
 
     const parent = canvas.parentElement;
     if (parent) {
-      parent.addEventListener('mousemove', handleMouseMove);
-      parent.addEventListener('mouseleave', handleMouseLeave);
+      parent.addEventListener('pointermove', handlePointerMove);
+      parent.addEventListener('pointerdown', handlePointerDown);
+      parent.addEventListener('pointerup', stopHoldSpawn);
+      parent.addEventListener('pointercancel', stopHoldSpawn);
+      parent.addEventListener('pointerleave', handlePointerLeave);
     }
 
     if (prefersReducedMotion) {
@@ -151,11 +198,15 @@ export const ParticleCanvas = () => {
     }
 
     return () => {
+      stopHoldSpawn();
       if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
       resizeObserver.disconnect();
       if (parent) {
-        parent.removeEventListener('mousemove', handleMouseMove);
-        parent.removeEventListener('mouseleave', handleMouseLeave);
+        parent.removeEventListener('pointermove', handlePointerMove);
+        parent.removeEventListener('pointerdown', handlePointerDown);
+        parent.removeEventListener('pointerup', stopHoldSpawn);
+        parent.removeEventListener('pointercancel', stopHoldSpawn);
+        parent.removeEventListener('pointerleave', handlePointerLeave);
       }
     };
   }, []);
