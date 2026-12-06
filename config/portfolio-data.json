@@ -2,11 +2,27 @@
   "navigation": {
     "name": "Leul Samson",
     "links": [
-      { "title": "Projects", "link": "#projects" },
-      { "title": "Capabilities", "link": "#capabilities", "hasMegaMenu": true },
-      { "title": "Credentials", "link": "#credentials" },
-      { "title": "About", "link": "#endorsements" },
-      { "title": "Links", "link": "/links" }
+      {
+        "title": "Projects",
+        "link": "#projects"
+      },
+      {
+        "title": "Capabilities",
+        "link": "#capabilities",
+        "hasMegaMenu": true
+      },
+      {
+        "title": "Credentials",
+        "link": "#credentials"
+      },
+      {
+        "title": "About",
+        "link": "#endorsements"
+      },
+      {
+        "title": "Links",
+        "link": "/links"
+      }
     ],
     "megaMenuCategories": [
       {
@@ -14,10 +30,22 @@
         "label": "Full-Stack Engineering",
         "summary": "Production web platforms built with React, Next.js, TypeScript, Node.js, and relational databases.",
         "items": [
-          { "title": "Frontend Architecture (React / Next.js)", "href": "#capabilities" },
-          { "title": "REST APIs & Authentication (Node / Express)", "href": "#capabilities" },
-          { "title": "PostgreSQL, MySQL & Prisma ORM", "href": "#capabilities" },
-          { "title": "Licence & Hospital Management Systems", "href": "#projects" }
+          {
+            "title": "Frontend Architecture (React / Next.js)",
+            "href": "#capabilities"
+          },
+          {
+            "title": "REST APIs & Authentication (Node / Express)",
+            "href": "#capabilities"
+          },
+          {
+            "title": "PostgreSQL, MySQL & Prisma ORM",
+            "href": "#capabilities"
+          },
+          {
+            "title": "Licence & Hospital Management Systems",
+            "href": "#projects"
+          }
         ]
       },
       {
@@ -25,10 +53,22 @@
         "label": "Enterprise ERP & Cloud",
         "summary": "Containerized ERPNext deployments, background queues, and multi-service Docker Compose orchestration.",
         "items": [
-          { "title": "EtFruit ERPNext Platform", "href": "#projects" },
-          { "title": "Docker & Container Orchestration", "href": "#capabilities" },
-          { "title": "Redis Caching & Worker Queues", "href": "#capabilities" },
-          { "title": "Desktop & Cross-Platform Solutions", "href": "#projects" }
+          {
+            "title": "EtFruit ERPNext Platform",
+            "href": "#projects"
+          },
+          {
+            "title": "Docker & Container Orchestration",
+            "href": "#capabilities"
+          },
+          {
+            "title": "Redis Caching & Worker Queues",
+            "href": "#capabilities"
+          },
+          {
+            "title": "Desktop & Cross-Platform Solutions",
+            "href": "#projects"
+          }
         ]
       },
       {
@@ -36,10 +76,22 @@
         "label": "Verified Credentials",
         "summary": "BSc in Software Engineering (3.65 CGPA), 86.25% National Exit Exam, recommendation, and transcripts.",
         "items": [
-          { "title": "Recommendation Letter (Injibara Univ.)", "href": "#credentials" },
-          { "title": "Training Certificates (Life Skills & EDBIC)", "href": "#credentials" },
-          { "title": "National Exit Exam Results (86.25%)", "href": "#credentials" },
-          { "title": "Educational Files & Transcripts", "href": "#credentials" }
+          {
+            "title": "Recommendation Letter (Injibara Univ.)",
+            "href": "#credentials"
+          },
+          {
+            "title": "Training Certificates (Life Skills & EDBIC)",
+            "href": "#credentials"
+          },
+          {
+            "title": "National Exit Exam Results (86.25%)",
+            "href": "#credentials"
+          },
+          {
+            "title": "Educational Files & Transcripts",
+            "href": "#credentials"
+          }
         ]
       }
     ]
@@ -71,8 +123,16 @@
       }
     ],
     "buttons": [
-      { "title": "Contact Me", "link": "#contact", "isPrimary": true },
-      { "title": "Resume (PDF)", "link": "/Leul_Samson_CV.pdf", "isPrimary": false }
+      {
+        "title": "Contact Me",
+        "link": "#contact",
+        "isPrimary": true
+      },
+      {
+        "title": "Resume (PDF)",
+        "link": "/Leul_Samson_CV.pdf",
+        "isPrimary": false
+      }
     ]
   },
   "projects": {
@@ -133,22 +193,42 @@
       {
         "title": "Frontend & Mobile UI",
         "iconName": "react",
-        "backLinks": ["React & Next.js", "TypeScript & JavaScript", "React Native & Flutter", "Bootstrap & Tailwind CSS"]
+        "backLinks": [
+          "React & Next.js",
+          "TypeScript & JavaScript",
+          "React Native & Flutter",
+          "Bootstrap & Tailwind CSS"
+        ]
       },
       {
         "title": "Backend & APIs",
         "iconName": "server",
-        "backLinks": ["Node.js & Express.js", "REST APIs & JWT Auth", "Zod Schema Validation", "PHP & Java Services"]
+        "backLinks": [
+          "Node.js & Express.js",
+          "REST APIs & JWT Auth",
+          "Zod Schema Validation",
+          "PHP & Java Services"
+        ]
       },
       {
         "title": "Databases & ERP",
         "iconName": "database",
-        "backLinks": ["PostgreSQL & MySQL", "MongoDB & Firebase", "Docker & Frappe ERPNext", "Redis & Kafka Queues"]
+        "backLinks": [
+          "PostgreSQL & MySQL",
+          "MongoDB & Firebase",
+          "Docker & Frappe ERPNext",
+          "Redis & Kafka Queues"
+        ]
       },
       {
         "title": "AI, ML & Desktop",
         "iconName": "brain",
-        "backLinks": ["Python, NumPy & Pandas", "Scikit-learn & H2O.ai", "C# & Visual Basic .NET", "Git, GitHub & Jira"]
+        "backLinks": [
+          "Python, NumPy & Pandas",
+          "Scikit-learn & H2O.ai",
+          "C# & Visual Basic .NET",
+          "Git, GitHub & Jira"
+        ]
       }
     ]
   },
@@ -174,18 +254,54 @@
     ]
   },
   "techStack": [
-    { "name": "Python", "icon": "python/python-original.svg" },
-    { "name": "Java", "icon": "java/java-original.svg" },
-    { "name": "JavaScript", "icon": "javascript/javascript-original.svg" },
-    { "name": "TypeScript", "icon": "typescript/typescript-original.svg" },
-    { "name": "React", "icon": "react/react-original-wordmark.svg" },
-    { "name": "Next.js", "icon": "nextjs/nextjs-original.svg" },
-    { "name": "Node.js", "icon": "nodejs/nodejs-original-wordmark.svg" },
-    { "name": "PostgreSQL", "icon": "postgresql/postgresql-original-wordmark.svg" },
-    { "name": "MySQL", "icon": "mysql/mysql-original-wordmark.svg" },
-    { "name": "Docker", "icon": "docker/docker-original-wordmark.svg" },
-    { "name": "Flutter", "icon": "flutter/flutter-original.svg" },
-    { "name": "Git", "icon": "git/git-original.svg" }
+    {
+      "name": "Python",
+      "icon": "python/python-original.svg"
+    },
+    {
+      "name": "Java",
+      "icon": "java/java-original.svg"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript/javascript-original.svg"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript/typescript-original.svg"
+    },
+    {
+      "name": "React",
+      "icon": "react/react-original-wordmark.svg"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextjs/nextjs-original.svg"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodejs/nodejs-original-wordmark.svg"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql/postgresql-original-wordmark.svg"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql/mysql-original-wordmark.svg"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker/docker-original-wordmark.svg"
+    },
+    {
+      "name": "Flutter",
+      "icon": "flutter/flutter-original.svg"
+    },
+    {
+      "name": "Git",
+      "icon": "git/git-original.svg"
+    }
   ],
   "credentials": {
     "title": "Credentials & Academic Records",
@@ -241,10 +357,22 @@
         "type": "pdf",
         "pdfSrc": "/documents/exit-exam-certificate.pdf",
         "summary": [
-          { "label": "Candidate", "value": "Leul Samson Fekadu" },
-          { "label": "Institution", "value": "Injibara University" },
-          { "label": "Exam Topic", "value": "Software Engineering" },
-          { "label": "Score & Status", "value": "86.25% — PASS" }
+          {
+            "label": "Candidate",
+            "value": "Leul Samson Fekadu"
+          },
+          {
+            "label": "Institution",
+            "value": "Injibara University"
+          },
+          {
+            "label": "Exam Topic",
+            "value": "Software Engineering"
+          },
+          {
+            "label": "Score & Status",
+            "value": "86.25% — PASS"
+          }
         ]
       },
       {
@@ -259,10 +387,22 @@
         "type": "pdf",
         "pdfSrc": "/documents/educational-credentials.pdf",
         "summary": [
-          { "label": "Page 1", "value": "BSc Software Engineering Temporary Certificate (CGPA 3.65, Exit Exam 86.25%)" },
-          { "label": "Page 2", "value": "Secondary School Leaving Examination (SSLE, 2021 / 2013 E.C)" },
-          { "label": "Page 3", "value": "Ethiopian General Secondary Education Certificate (Very Great Distinction)" },
-          { "label": "Pages 4–6", "value": "Grade 8 Regional Certificate, Grade 9–10 & Grade 11–12 Transcripts" }
+          {
+            "label": "Page 1",
+            "value": "BSc Software Engineering Temporary Certificate (CGPA 3.65, Exit Exam 86.25%)"
+          },
+          {
+            "label": "Page 2",
+            "value": "Secondary School Leaving Examination (SSLE, 2021 / 2013 E.C)"
+          },
+          {
+            "label": "Page 3",
+            "value": "Ethiopian General Secondary Education Certificate (Very Great Distinction)"
+          },
+          {
+            "label": "Pages 4–6",
+            "value": "Grade 8 Regional Certificate, Grade 9–10 & Grade 11–12 Transcripts"
+          }
         ]
       }
     ]
@@ -276,7 +416,7 @@
   },
   "SEO": {
     "title": "Leul Samson — Software Engineer",
-    "description": "Software Engineer building full-stack web applications, ERPNext deployments, and practical digital tools.",
+    "description": "Software Engineer building full-stack web applications, ERP Next deployments, and practical digital tools.",
     "image": "/profile-photo.jpg"
   },
   "links": {
