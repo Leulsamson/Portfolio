@@ -51,7 +51,7 @@
       {
         "id": "enterprise",
         "label": "Enterprise ERP & Cloud",
-        "summary": "Containerized ERPNext deployments, background queues, and multi-service Docker Compose orchestration.",
+        "summary": "Containerized ERP deployments, background queues, and multi-service Docker Compose orchestration.",
         "items": [
           {
             "title": "EtFruit ERPNext Platform",
