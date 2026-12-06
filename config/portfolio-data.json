@@ -139,9 +139,9 @@
     "title": "Selected Projects",
     "cards": [
       {
-        "title": "EtFruit ERPNext Platform",
-        "tag": "Enterprise ERP · Docker",
-        "description": "Containerized Frappe and ERPNext deployment for EtFruit operations with Nginx, Gunicorn, MariaDB, Redis, and background workers.",
+        "title": "EtFruit Trade Management Platform",
+        "tag": "Etfruit Trade Management System ",
+        "description": "Full-stack horticultural trade management platform digitizing procurement, cold-chain inventory, pricing, approval, and POS sales workflows. Built with React 19, TypeScript, Tailwind CSS, BoardUI, Node.js, Express, PostgreSQL, Prisma ORM, Better Auth, CASL, Socket.IO, and Docker.",
         "image": "/etfruit-poster.jpg",
         "hoverGif": "/etfruit-preview.gif",
         "github": "https://github.com/AG-Technology/erp-next-etfruit"
